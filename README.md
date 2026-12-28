@@ -1,0 +1,22 @@
+# Hartsy.ModelSpec
+
+An independent .NET reader and editor for model metadata. Stability AI and its contributors defined the [SAI Model Spec](https://github.com/Stability-AI/ModelSpec). The compatibility baseline is [1.0.1](https://github.com/Stability-AI/ModelSpec/tree/fe8dc608e557eff842eae7f78b8c90f38687d418). This project makes no endorsement or full conformance claim.
+
+The [registry](registry/v1.json) lists supported spellings. The base group inventories existing keys encountered in files. Inclusion does not establish upstream standardization. The five prompt declarations are experimental extensions. A JSON format declaration does not identify a particular JSON schema. Treat declarations as untrusted data.
+
+```csharp
+using Hartsy.ModelSpec;
+
+ModelSpecDocument original = ModelSpecDocument.Parse("""{"modelspec.prompt_format":"json","other.feature":true}""");
+EditResult edit = original.Patch(new Dictionary<string, string?> { [MetadataKeys.Title] = "First light" });
+if (edit.Document is ModelSpecDocument updated)
+    Console.WriteLine(updated.ToJson());
+```
+
+Reads preserve unknown fields and report unsupported prompt values. Edits validate changed prompt fields and LoRA weights atomically. Use null to remove a key. JSON round trips preserve values, not whitespace or escaping. Header output requires strings throughout. The reader rejects duplicate top-level keys. Callers bound input size before parsing.
+
+Lists use commas, ignore casing and preserve first occurrence. Missing differs from explicitly empty. Values are trimmed before the 200 UTF-16 code unit limit. Box scales are positive decimal Int32 values. Require trusted model-specific validation before using any declaration.
+
+File and tensor digests describe different byte ranges. An imported hash stays opaque until its source is known. Callers supply the complete file or the validated payload to the corresponding streaming method. Editing metadata never recomputes either digest.
+
+Run `python tools/generate.py --check` to check generated vocabulary. Run `python tools/generate.py` after a registry edit. Registry, library and upstream versions evolve separately. This is a development preview.
