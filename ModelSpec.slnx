@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hartsy.ModelSpec/Hartsy.ModelSpec.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Conformance/Conformance.csproj" />
+  </Folder>
+</Solution>

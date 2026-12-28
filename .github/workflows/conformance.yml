@@ -1,0 +1,30 @@
+name: Conformance
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: |
+            8.0.416
+            10.0.403
+      - run: python3 tools/generate.py --check
+      - run: python3 tests/verify.py
+      - run: dotnet restore
+      - run: dotnet format --no-restore --verify-no-changes
+      - run: dotnet build -c Release --no-restore
+      - run: dotnet run --project tests/Conformance -c Release --no-build -f net8.0
+      - run: dotnet run --project tests/Conformance -c Release --no-build -f net10.0
+      - run: dotnet pack src/Hartsy.ModelSpec --no-build -c Release -o artifacts

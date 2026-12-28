@@ -1,0 +1,63 @@
+{
+  "revision": 1,
+  "maxPromptChars": 200,
+  "base": {
+    "Version": "modelspec.sai_model_spec",
+    "Architecture": "modelspec.architecture",
+    "Implementation": "modelspec.implementation",
+    "Title": "modelspec.title",
+    "Description": "modelspec.description",
+    "Author": "modelspec.author",
+    "Date": "modelspec.date",
+    "Sha256": "modelspec.hash_sha256",
+    "ImplementationVersion": "modelspec.implementation_version",
+    "License": "modelspec.license",
+    "UsageHint": "modelspec.usage_hint",
+    "Thumbnail": "modelspec.thumbnail",
+    "Tags": "modelspec.tags",
+    "MergedFrom": "modelspec.merged_from",
+    "TriggerPhrase": "modelspec.trigger_phrase",
+    "Resolution": "modelspec.resolution",
+    "PredictionType": "modelspec.prediction_type",
+    "TimestepRange": "modelspec.timestep_range",
+    "EncoderLayer": "modelspec.encoder_layer",
+    "UnetDtype": "modelspec.unet_dtype",
+    "VaeDtype": "modelspec.vae_dtype",
+    "Preprocessor": "modelspec.preprocessor",
+    "NegativeEmbedding": "modelspec.is_negative_embedding",
+    "LoraDefaultWeight": "modelspec.lora_default_weight",
+    "LoraDefaultConfinement": "modelspec.lora_default_confinement",
+    "SpecialFormat": "modelspec.special_format",
+    "MediaType": "modelspec.media_type"
+  },
+  "extensions": {
+    "ArtifactSchema": "hartsy.artifact_schema",
+    "ProviderId": "hartsy.provider_id",
+    "EngineId": "hartsy.engine_id",
+    "ModelId": "hartsy.model_id",
+    "Component": "hartsy.component",
+    "AliasOf": "hartsy.alias_of"
+  },
+  "prompt": {
+    "PromptFormat": {
+      "key": "modelspec.prompt_format", "kind": "single",
+      "values": {"Text": "text", "Tags": "tags", "Json": "json"}
+    },
+    "NegativeMode": {
+      "key": "modelspec.prompt_negative", "kind": "single",
+      "values": {"None": "none", "Separate": "separate", "Inline": "inline"}
+    },
+    "PromptCapability": {
+      "key": "modelspec.prompt_supports", "kind": "list",
+      "values": {"Weights": "weights", "Break": "break", "Regions": "regions", "Boxes": "boxes", "TextRendering": "text-rendering"}
+    },
+    "BoxOrder": {
+      "key": "modelspec.prompt_boxes", "kind": "axes-positive-int32",
+      "values": {"Yxyx": "yxyx", "Xyxy": "xyxy"}
+    },
+    "TextEncoder": {
+      "key": "modelspec.prompt_encoder", "kind": "list",
+      "values": {"Clip": "clip", "T5": "t5", "Llm": "llm", "Vlm": "vlm"}
+    }
+  }
+}

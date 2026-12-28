@@ -1,0 +1,32 @@
+[
+  {
+    "id": "keep-future-fields",
+    "input": {"modelspec.title":"Map","modelspec.prompt_format":"JSON","future":{"items":[1,true,null]},"modelspec.trigger_phrase":"青, sky"},
+    "edit": {"modelspec.title":"New map"},
+    "expected": {"modelspec.title":"New map","modelspec.prompt_format":"JSON","future":{"items":[1,true,null]},"modelspec.trigger_phrase":"青, sky"}
+  },
+  {
+    "id": "opaque-digest",
+    "input": {"modelspec.hash_sha256":"historical","modelspec.prompt_format":"unregistered","modelspec.title":"old"},
+    "edit": {"modelspec.title":null},
+    "expected": {"modelspec.hash_sha256":"historical","modelspec.prompt_format":"unregistered"}
+  },
+  {
+    "id": "invalid-atomic-change",
+    "input": {"modelspec.title":"Map"},
+    "edit": {"modelspec.title":"New map","modelspec.prompt_boxes":"xyxy-0"},
+    "expected": null
+  },
+  {
+    "id": "explicit-empty",
+    "input": {},
+    "edit": {"modelspec.prompt_supports":"","modelspec.prompt_encoder":"clip, t5"},
+    "expected": {"modelspec.prompt_supports":"","modelspec.prompt_encoder":"clip, t5"}
+  },
+  {
+    "id": "new-capability",
+    "input": {"modelspec.prompt_supports":"regions,unknown"},
+    "edit": {"modelspec.prompt_supports":"boxes,unknown"},
+    "expected": null
+  }
+]
