@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Model metadata canonical string map, revision 1",
+  "type": "object",
+  "properties": {
+    "modelspec.sai_model_spec": {
+      "type": "string"
+    },
+    "modelspec.architecture": {
+      "type": "string"
+    },
+    "modelspec.implementation": {
+      "type": "string"
+    },
+    "modelspec.title": {
+      "type": "string"
+    },
+    "modelspec.description": {
+      "type": "string"
+    },
+    "modelspec.author": {
+      "type": "string"
+    },
+    "modelspec.date": {
+      "type": "string"
+    },
+    "modelspec.hash_sha256": {
+      "type": "string"
+    },
+    "modelspec.implementation_version": {
+      "type": "string"
+    },
+    "modelspec.license": {
+      "type": "string"
+    },
+    "modelspec.usage_hint": {
+      "type": "string"
+    },
+    "modelspec.thumbnail": {
+      "type": "string"
+    },
+    "modelspec.tags": {
+      "type": "string"
+    },
+    "modelspec.merged_from": {
+      "type": "string"
+    },
+    "modelspec.trigger_phrase": {
+      "type": "string"
+    },
+    "modelspec.resolution": {
+      "type": "string"
+    },
+    "modelspec.prediction_type": {
+      "type": "string"
+    },
+    "modelspec.timestep_range": {
+      "type": "string"
+    },
+    "modelspec.encoder_layer": {
+      "type": "string"
+    },
+    "modelspec.unet_dtype": {
+      "type": "string"
+    },
+    "modelspec.vae_dtype": {
+      "type": "string"
+    },
+    "modelspec.preprocessor": {
+      "type": "string"
+    },
+    "modelspec.is_negative_embedding": {
+      "type": "string"
+    },
+    "modelspec.lora_default_weight": {
+      "type": "string"
+    },
+    "modelspec.lora_default_confinement": {
+      "type": "string"
+    },
+    "modelspec.special_format": {
+      "type": "string"
+    },
+    "modelspec.media_type": {
+      "type": "string"
+    },
+    "hartsy.artifact_schema": {
+      "type": "string"
+    },
+    "hartsy.provider_id": {
+      "type": "string"
+    },
+    "hartsy.engine_id": {
+      "type": "string"
+    },
+    "hartsy.model_id": {
+      "type": "string"
+    },
+    "hartsy.component": {
+      "type": "string"
+    },
+    "hartsy.alias_of": {
+      "type": "string"
+    },
+    "modelspec.prompt_format": {
+      "type": "string",
+      "maxLength": 200,
+      "enum": [
+        "text",
+        "tags",
+        "json"
+      ]
+    },
+    "modelspec.prompt_negative": {
+      "type": "string",
+      "maxLength": 200,
+      "enum": [
+        "none",
+        "separate",
+        "inline"
+      ]
+    },
+    "modelspec.prompt_supports": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(?:(?:weights|break|regions|boxes|text-rendering)(?:,(?:weights|break|regions|boxes|text-rendering))*)?(?![\\s\\S])"
+    },
+    "modelspec.prompt_boxes": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(?:yxyx|xyxy)-[1-9][0-9]{0,9}(?![\\s\\S])",
+      "description": "Also check the scale is at most 2147483647."
+    },
+    "modelspec.prompt_encoder": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(?:(?:clip|t5|llm|vlm)(?:,(?:clip|t5|llm|vlm))*)?(?![\\s\\S])"
+    }
+  },
+  "additionalProperties": {
+    "type": "string"
+  }
+}

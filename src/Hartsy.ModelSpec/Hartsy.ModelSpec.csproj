@@ -4,13 +4,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>0.1.0-alpha.2</Version>
-    <Authors>HartsyAI</Authors>
     <Description>Portable model metadata and typed prompt declarations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../registry/v1.json" Pack="true" PackagePath="registry/" />
+    <None Include="../../registry/header.schema.json" Pack="true" PackagePath="registry/" />
     <None Include="../../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>
