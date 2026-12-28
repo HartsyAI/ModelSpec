@@ -27,6 +27,8 @@ Install the locally built tool using the [test instructions](tests/README.md). R
 
 Exit 0 means a readable metadata object with no recognized prompt or weight diagnostics. Unknown keys are accepted. Exit 1 indicates invalid or missing metadata. Exit 2 indicates usage or file access problems. Diagnostics omit values and paths. This checks declarations only. It cannot verify model capabilities, tensor layout, file integrity or full SAI compliance.
 
+Use `hartsy-modelspec inspect FILE` for a JSON summary of typed facts, trigger presence and diagnostics. It omits trigger text and opaque fields. Use `hartsy-modelspec compare LEFT RIGHT` for counts of added, removed and changed metadata keys. This compares serialized field values, so number spellings and nested property order can count as changes. Top-level property order, whitespace and the container format are ignored. Differences return exit 3. Invalid inputs take priority over differences.
+
 The generated [header schema](registry/header.schema.json) describes canonical string maps with lowercase spellings and comma-separated lists. The reader also accepts legacy spacing and case. Check positive Int32 range and finite weight values in code. Sidecar-only unknown JSON objects need the general reader.
 
 The manual main-branch conformance workflow stages packages for inspection for seven days. It has no publishing step.
