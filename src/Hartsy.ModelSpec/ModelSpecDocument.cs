@@ -42,10 +42,15 @@ public sealed class ModelSpecDocument
     public static ModelSpecDocument Parse(string json)
     {
         using JsonDocument document = JsonDocument.Parse(json);
-        if (document.RootElement.ValueKind != JsonValueKind.Object)
+        return FromElement(document.RootElement);
+    }
+
+    internal static ModelSpecDocument FromElement(JsonElement root)
+    {
+        if (root.ValueKind != JsonValueKind.Object)
             throw new JsonException("Expected a metadata object.");
         Dictionary<string, JsonElement> values = new(StringComparer.Ordinal);
-        foreach (JsonProperty property in document.RootElement.EnumerateObject())
+        foreach (JsonProperty property in root.EnumerateObject())
         {
             if (!values.TryAdd(property.Name, property.Value.Clone()))
                 throw new JsonException("Duplicate top-level metadata key.");
@@ -65,6 +70,17 @@ public sealed class ModelSpecDocument
     }
 
     public string ToJson() => JsonSerializer.Serialize(fields);
+
+    internal void WriteTo(Utf8JsonWriter writer)
+    {
+        writer.WriteStartObject();
+        foreach ((string key, JsonElement value) in fields)
+        {
+            writer.WritePropertyName(key);
+            value.WriteTo(writer);
+        }
+        writer.WriteEndObject();
+    }
 
     public bool Contains(string key) => fields.ContainsKey(key);
 

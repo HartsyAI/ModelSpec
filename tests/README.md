@@ -10,7 +10,7 @@ dotnet format --no-restore --verify-no-changes
 dotnet build -c Release --no-restore
 dotnet run --project tests/Conformance -c Release --no-build -f net8.0
 dotnet run --project tests/Conformance -c Release --no-build -f net10.0
-dotnet pack src/Hartsy.ModelSpec --no-build -c Release -o artifacts
+dotnet pack --no-build -c Release -o artifacts
 ```
 
 The independent Python check covers the portable patch vectors. Each vector supplies the original object, string replacements or null deletions, and the expected object. A null result means reject all changes. The .NET runner also exercises header conversion, typed facts, diagnostics, duplicate keys, length limits, geometry and digest scope. Fixtures are synthetic.

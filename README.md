@@ -20,3 +20,21 @@ Lists use commas, ignore casing and preserve first occurrence. Missing differs f
 File and tensor digests describe different byte ranges. An imported hash stays opaque until its source is known. Callers supply the complete file or the validated payload to the corresponding streaming method. Editing metadata never recomputes either digest.
 
 Run `python tools/generate.py --check` to check generated vocabulary. Run `python tools/generate.py` after a registry edit. Registry, library and upstream versions evolve separately. This is a development preview.
+
+## Embedding metadata in another document
+
+Register a converter on the serializer that reads and writes the parent object. Both adapters keep the property as a flat object with exact, case-sensitive keys. A null property stays null. Avoid default serialization of the document's computed properties.
+
+```csharp
+var options = new System.Text.Json.JsonSerializerOptions();
+options.Converters.Add(new Hartsy.ModelSpec.ModelSpecJsonConverter());
+```
+
+The optional `Hartsy.ModelSpec.NewtonsoftJson` package supports Json.NET readers and writers.
+
+```csharp
+var settings = new Newtonsoft.Json.JsonSerializerSettings();
+settings.Converters.Add(new Hartsy.ModelSpec.NewtonsoftJson.ModelSpecNewtonsoftConverter());
+```
+
+Use a text reader so that ISO timestamps remain strings. Json.NET may have already coerced a date or rounded a floating-point number before the converter sees it. This adapter rejects floating-point tokens and non-JSON token types in metadata on both read and write. Use the original JSON with `ModelSpecDocument.Parse` and `ToJson` or the System.Text.Json adapter when a sidecar may contain opaque fractional numbers. Standard string weights work with both. Never replace an unreadable document with empty metadata.

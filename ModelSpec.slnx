@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Hartsy.ModelSpec.NewtonsoftJson/Hartsy.ModelSpec.NewtonsoftJson.csproj" />
     <Project Path="src/Hartsy.ModelSpec/Hartsy.ModelSpec.csproj" />
   </Folder>
   <Folder Name="/tests/">
