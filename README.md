@@ -21,6 +21,18 @@ File and tensor digests describe different byte ranges. An imported hash stays o
 
 Run `python tools/generate.py --check` to check generated vocabulary. Run `python tools/generate.py` after a registry edit. Registry, library and upstream versions evolve separately. This is a development preview.
 
+## Offline validation
+
+Install the locally built tool using the [test instructions](tests/README.md). Run `hartsy-modelspec check example.swarm.json` on a flat metadata object or `hartsy-modelspec check example.safetensors` to inspect the header only. Input is UTF-8. The limit is 32 MiB for the JSON file or declared header. No network requests or modifications are made.
+
+Exit 0 means a readable metadata object with no recognized prompt or weight diagnostics. Unknown keys are accepted. Exit 1 indicates invalid or missing metadata. Exit 2 indicates usage or file access problems. Diagnostics omit values and paths. This checks declarations only. It cannot verify model capabilities, tensor layout, file integrity or full SAI compliance.
+
+Use `hartsy-modelspec inspect FILE` for a JSON summary of typed facts, trigger presence and diagnostics. It omits trigger text and opaque fields. Use `hartsy-modelspec compare LEFT RIGHT` for counts of added, removed and changed metadata keys. This compares serialized field values, so number spellings and nested property order can count as changes. Top-level property order, whitespace and the container format are ignored. Differences return exit 3. Invalid inputs take priority over differences.
+
+The generated [header schema](registry/header.schema.json) describes canonical string maps with lowercase spellings and comma-separated lists. The reader also accepts legacy spacing and case. Check positive Int32 range and finite weight values in code. Sidecar-only unknown JSON objects need the general reader.
+
+The manual main-branch conformance workflow stages packages for inspection for seven days. It has no publishing step.
+
 ## Embedding metadata in another document
 
 Register a converter on the serializer that reads and writes the parent object. Both adapters keep the property as a flat object with exact, case-sensitive keys. A null property stays null. Avoid default serialization of the document's computed properties.

@@ -1,6 +1,7 @@
 """Generate the .NET vocabulary from the portable registry. No third-party dependencies."""
 import json
 from pathlib import Path
+import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
@@ -30,10 +31,42 @@ for name, spec in registry["prompt"].items():
         lines.append(f"        [{json.dumps(wire)}] = {name}.{member},")
     lines.append("    };")
 lines.append("}")
-output = root / "src/Hartsy.ModelSpec/Vocabulary.g.cs"
-content = ("\n".join(lines) + "\n").encode()
-if "--check" in sys.argv:
-    if output.read_bytes() != content:
-        sys.exit("Registry changed. Run python tools/generate.py")
-else:
-    output.write_bytes(content)
+
+
+def emit(relative, content):
+    output = root / relative
+    if "--check" in sys.argv:
+        if not output.exists() or output.read_bytes() != content.encode():
+            sys.exit(f"{relative} changed. Run python tools/generate.py")
+    else:
+        output.write_bytes(content.encode())
+
+
+emit("src/Hartsy.ModelSpec/Vocabulary.g.cs", "\n".join(lines) + "\n")
+
+# A canonical writer profile. Tolerant readers can also ingest legacy spellings.
+properties = {key: {"type": "string"} for _, key in keys}
+for spec in registry["prompt"].values():
+    values = list(spec["values"].values())
+    if not all(re.fullmatch("[a-z0-9-]+", item) for item in values):
+        raise ValueError("expected simple wire identifiers")
+    rule = properties[spec["key"]]
+    rule["maxLength"] = registry["maxPromptChars"]
+    token = "(?:" + "|".join(values) + ")"
+    if spec["kind"] == "single":
+        rule["enum"] = values
+    elif spec["kind"] == "list":
+        rule["pattern"] = f"^(?:{token}(?:,{token})*)?(?![\\s\\S])"
+    elif spec["kind"] == "axes-positive-int32":
+        rule["pattern"] = f"^{token}-[1-9][0-9]{{0,9}}(?![\\s\\S])"
+        rule["description"] = "Also check the scale is at most 2147483647."
+    else:
+        raise ValueError(spec["kind"])
+schema = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Model metadata canonical string map, revision 1",
+    "type": "object",
+    "properties": properties,
+    "additionalProperties": {"type": "string"},
+}
+emit("registry/header.schema.json", json.dumps(schema, indent=2) + "\n")
