@@ -16,8 +16,8 @@ for package in packages:
             data = archive.read(entry)
             if any(marker in data for marker in markers):
                 raise ValueError(f"local path in {entry}")
-            if entry.endswith((".cs", ".env")):
-                raise ValueError("unexpected source or environment file")
+            if entry.endswith((".cs", ".env", ".pdb")):
+                raise ValueError("unexpected source, symbols or environment file")
             if entry == "registry/header.schema.json":
                 if data != (root / entry).read_bytes():
                     raise ValueError("schema drift")

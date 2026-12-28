@@ -8,6 +8,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Description>Offline prompt metadata checks for sidecars and SafeTensors headers.</Description>
     <PackAsTool>true</PackAsTool>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
     <ToolCommandName>hartsy-modelspec</ToolCommandName>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
