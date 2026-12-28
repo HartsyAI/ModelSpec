@@ -1,6 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Hartsy.ModelSpec;
+using Hartsy.ModelSpec.NewtonsoftJson;
+using Newtonsoft.Json.Linq;
+using JsonNet = Newtonsoft.Json.JsonConvert;
 
 static void Check(bool condition, string label)
 {
@@ -8,6 +11,8 @@ static void Check(bool condition, string label)
         throw new InvalidOperationException(label);
 }
 
+JsonSerializerOptions options = new() { Converters = { new ModelSpecJsonConverter() } };
+Newtonsoft.Json.JsonSerializerSettings settings = new() { Converters = { new ModelSpecNewtonsoftConverter() } };
 using JsonDocument vectors = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "vectors.json")));
 foreach (JsonElement vector in vectors.RootElement.EnumerateArray())
 {
@@ -19,6 +24,28 @@ foreach (JsonElement vector in vectors.RootElement.EnumerateArray())
     Check(JsonNode.DeepEquals(output, JsonNode.Parse(vector.GetProperty("expected").GetRawText())), label);
     Check(JsonNode.DeepEquals(JsonNode.Parse(input), JsonNode.Parse(source.ToJson())), label + " mutated source");
     Check(edit.Success == (edit.Errors.Count == 0), label + " diagnostics");
+    ModelSpecDocument stj = JsonSerializer.Deserialize<ModelSpecDocument>(input, options)!;
+    ModelSpecDocument jsonNet = JsonNet.DeserializeObject<ModelSpecDocument>(input, settings)!;
+    Check(JsonNode.DeepEquals(JsonNode.Parse(input), JsonNode.Parse(JsonSerializer.Serialize(stj, options))), label + " System.Text.Json");
+    Check(JsonNode.DeepEquals(JsonNode.Parse(input), JsonNode.Parse(JsonNet.SerializeObject(jsonNet, settings))), label + " Newtonsoft.Json");
+}
+
+string isoDate = "2026-01-02T03:04:05.000+04:00";
+string row = """{"Metadata":{"modelspec.date":"2026-01-02T03:04:05.000+04:00","modelspec.trigger_phrase":"<tag>"},"Date":"2026-01-02T03:04:05Z"}""";
+Envelope envelope = JsonNet.DeserializeObject<Envelope>(row, settings)!;
+Check(envelope.Metadata!.GetString(MetadataKeys.Date) == isoDate && envelope.Date is DateTime, "date scope");
+JObject token = JObject.FromObject(envelope, Newtonsoft.Json.JsonSerializer.Create(settings));
+Check(token["Metadata"] is JObject && (string?)token["Metadata"]![MetadataKeys.Date] == isoDate, "nested token");
+Check(JsonSerializer.Serialize(envelope, options).Contains(@"\u003Ctag\u003E", StringComparison.OrdinalIgnoreCase), "writer escaping");
+Check(JsonNet.DeserializeObject<Envelope>("""{"Metadata":null}""", settings)!.Metadata is null, "null metadata");
+foreach (string bad in new[] { """{"field":1.234567890123456789}""", """{"a":1,"a":2}""", "[]" })
+{
+    try
+    {
+        JsonNet.DeserializeObject<ModelSpecDocument>(bad, settings);
+        throw new InvalidOperationException("lossy conversion accepted");
+    }
+    catch (Newtonsoft.Json.JsonException) { }
 }
 
 ModelSpecDocument facts = ModelSpecDocument.FromHeader(new Dictionary<string, string>
@@ -62,3 +89,5 @@ FileDigest whole = await FileDigest.ComputeAsync(file);
 TensorDigest tensor = await TensorDigest.ComputeAsync(payload);
 Check(whole.Hex.Length == 64 && tensor.WireValue.StartsWith("0x", StringComparison.Ordinal) && whole.Hex != tensor.WireValue[2..], "scope");
 Console.WriteLine("Conformance passed.");
+
+internal sealed record Envelope(ModelSpecDocument? Metadata, object? Date);

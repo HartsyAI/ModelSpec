@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>0.1.0-alpha.1</Version>
+    <Version>0.1.0-alpha.2</Version>
     <Authors>HartsyAI</Authors>
     <Description>Portable model metadata and typed prompt declarations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
