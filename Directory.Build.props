@@ -2,5 +2,6 @@
   <PropertyGroup>
     <Version>0.1.0-alpha.3</Version>
     <Authors>HartsyAI</Authors>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildThisFileDirectory)=/_/</PathMap>
   </PropertyGroup>
 </Project>

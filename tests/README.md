@@ -12,6 +12,7 @@ dotnet build -c Release --no-restore
 dotnet run --project tests/Conformance -c Release --no-build -f net8.0
 dotnet run --project tests/Conformance -c Release --no-build -f net10.0
 dotnet pack --no-build -c Release -o artifacts
+python tests/packages.py
 dotnet tool install Hartsy.ModelSpec.Cli --prerelease --source artifacts --tool-path ./artifacts/tool
 python tests/cli.py ./artifacts/tool/hartsy-modelspec
 ```
