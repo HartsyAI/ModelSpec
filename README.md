@@ -2,6 +2,12 @@
 
 An independent .NET reader and editor for model metadata. Stability AI and its contributors defined the [SAI Model Spec](https://github.com/Stability-AI/ModelSpec). The compatibility baseline is [1.0.1](https://github.com/Stability-AI/ModelSpec/tree/fe8dc608e557eff842eae7f78b8c90f38687d418). This project makes no endorsement or full conformance claim.
 
+HartsyAI releases its original implementation, registry and tools under the [MIT License](https://github.com/HartsyAI/ModelSpec/blob/main/LICENSE). This license does not cover upstream documents or examples, third-party dependencies, model weights or metadata supplied by others.
+
+## Using the preview
+
+Install the core library with `dotnet add package Hartsy.ModelSpec --version 0.1.0-alpha.4`. For Json.NET add `Hartsy.ModelSpec.NewtonsoftJson` at the same version. Install the standalone checker with `dotnet tool install --global Hartsy.ModelSpec.Cli --version 0.1.0-alpha.4`.
+
 The [registry](registry/v1.json) lists supported spellings. The base group inventories existing keys encountered in files. Inclusion does not establish upstream standardization. The five prompt declarations are experimental extensions. A JSON format declaration does not identify a particular JSON schema. Treat declarations as untrusted data.
 
 ```csharp
