@@ -1,8 +1,16 @@
 <Project>
   <PropertyGroup>
-    <Version>0.1.0-alpha.3</Version>
+    <Version>0.1.0-alpha.4</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/HartsyAI/ModelSpec</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/HartsyAI/ModelSpec.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>modelspec;safetensors;metadata;hartsy</PackageTags>
     <Authors>HartsyAI</Authors>
     <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildThisFileDirectory)=/_/</PathMap>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>
